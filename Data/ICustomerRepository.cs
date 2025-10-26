@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Data.Entities;
 
 namespace Data;
 
@@ -13,6 +14,7 @@ public interface ICustomerRepository
     void DeleteCustomer(Guid userId);
     void DeleteCustomer(string stripeCustomerId);
     
-    IEnumerable<Subscription> GetSubscriptions(Guid userId);
-    IEnumerable<Subscription> GetSubscriptions(string stripeCustomerId);
+    Subscription GetSubscriptions(Guid userId);
+    Subscription GetSubscriptions(string stripeCustomerId);
+    
 }
