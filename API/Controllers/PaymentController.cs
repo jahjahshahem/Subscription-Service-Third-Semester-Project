@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Stripe;
+using Domain.Services;
 
 namespace API.Controllers;
 [ApiController]
@@ -16,32 +17,14 @@ public class PaymentController : ControllerBase
     [HttpGet("checkout/{userId}")]
     public IActionResult GetCheckoutSession(Guid userId)
     {
-        if (userId == Guid.Empty)
-        {
-            return BadRequest("invalid user id");
-        }
-        
-        var session = await _paymentService.CreateCheckoutSession(userId);
-
-        if (session is null)
-        {
-            return NotFound("session not found");
-        }
-        
-        return Ok();
+       throw new NotImplementedException();
+       return Ok();
     }
 
     [HttpGet("Billing/{userId}")]
     public IActionResult GetBillingSession(Guid userId)
     {
-        if (userId == Guid.Empty)
-        return BadRequest("Invalid user ID");
-
-        var sessionUrl = await _paymentService.CreateBillingPortalSession(userId);
-
-        if (sessionUrl is null)
-            return NotFound("Unable to create billing session");
-        
+        throw new NotImplementedException();
         return Ok();
     }
     

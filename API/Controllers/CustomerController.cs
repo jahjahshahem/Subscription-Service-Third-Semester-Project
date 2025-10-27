@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using Domain.Services;
+using Data.Entities;
 
 namespace API.Controllers;
 
@@ -18,14 +20,13 @@ public class CustomerController : ControllerBase
         if (UserId == Guid.Empty)
             return BadRequest("Invalid user ID");
 
-        var subscriptions = _subscriptionService.GetByUser(UserId);
-
-        if (subscriptions == null)
+        //var subscription = _subscriptionService.GetByUser(UserId);
+        Subscription subscription = default;
+        throw new NotImplementedException();
+        
+        if (subscription == null)
             return NotFound("User not found");
 
-        if (!subscriptions.Any())
-            return NoContent();
-
-        return Ok(subscriptions);
+        return Ok(subscription);
     }
 }
