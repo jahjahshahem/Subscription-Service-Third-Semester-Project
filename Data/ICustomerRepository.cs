@@ -6,15 +6,26 @@ namespace Data;
 
 public interface ICustomerRepository
 {
-    string CreateCustomer(Guid userId, string email);
+    /// <summary>
+    /// Creates a new customer in the database
+    /// </summary>
+    void CreateCustomer(Customer customer);
     
-    Customer GetCustomer(Guid userId);
-    Customer GetCustomer(string stripeCustomerId);
+    /// <summary>
+    /// Retrieves a customer by the userId and below by stripeCustomerId.
+    /// </summary>
+    Customer? GetCustomer(Guid userId);
+    Customer? GetCustomer(string Id);
     
-    void DeleteCustomer(Guid userId);
-    void DeleteCustomer(string stripeCustomerId);
+    /// <summary>
+    /// Deletes a customer from the database
+    /// </summary>
+    void DeleteCustomer(Customer customer);
     
-    Subscription GetSubscriptions(Guid userId);
-    Subscription GetSubscriptions(string stripeCustomerId);
+    /// <summary>
+    /// Gets the subscription of a customer by userId and below by stripeCustomerId.
+    /// </summary>
+    Subscription? GetSubscriptions(Guid userId);
+    Subscription? GetSubscriptions(string Id);
     
 }
