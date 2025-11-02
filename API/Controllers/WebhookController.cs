@@ -8,24 +8,27 @@ using Domain.Services;
 namespace API.Controllers;
 
 [ApiController]
-[Route("api/webhook")]
+[Route("api/v1/webhook")]
 public class WebhookController : ControllerBase
 {
-    private readonly string _webhookSecret = ""; 
+    private readonly string _webhookSecret; 
     private readonly ISubscriptionService _subscriptionService;
 
     public WebhookController(ISubscriptionService subscriptionService) {
         _subscriptionService = subscriptionService;
+        _webhookSecret = Environment.GetEnvironmentVariable("STRIPE_WEBHOOK_SECRET") ?? "";
     }
     
     
     [HttpPost]
-    public async Task<IActionResult> Post()
+    public async Task<IActionResult> WebhookReceive()
     {
-
-        var json = await new StreamReader(HttpContext.Request.Body).ReadToEndAsync();
+        string json;
+        using (var reader = new StreamReader(Request.Body)) {
+            json = await reader.ReadToEndAsync();
+        }
         Event stripeEvent;
-
+        
         try
         {
             stripeEvent = EventUtility.ConstructEvent(

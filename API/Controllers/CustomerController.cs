@@ -5,14 +5,14 @@ using Data.Entities;
 namespace API.Controllers;
 
 [ApiController]
-[Route("api/subscription")]
+[Route("api/customer")]
 public class CustomerController : ControllerBase
 {
     private readonly  ISubscriptionService _subscriptionService;
 
     public CustomerController(ISubscriptionService subscriptionService)
     {
-        _subscriptionService = subscriptionService;
+        _subscriptionService = subscriptionService ?? throw new ArgumentNullException(nameof(subscriptionService));
     }
     [HttpGet("{id}")]
     public IActionResult GetSubscriptionType(Guid UserId)
