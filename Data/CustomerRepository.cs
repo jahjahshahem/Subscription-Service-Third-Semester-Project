@@ -23,14 +23,14 @@ public class CustomerRepository : ICustomerRepository
     }
     
     /// <inheritdoc />
-    public Customer GetCustomer(Guid UserId) {
+    public Customer? GetCustomer(Guid UserId) {
         return _context.Customers
             .Include(c => c.Subscription)
             .Include(c => c.Invoices)
             .FirstOrDefault(c => c.Id == UserId.ToString());
     }
     
-    public Customer GetCustomer(string Id) {
+    public Customer? GetCustomer(string Id) {
         var customer = _context.Customers.Find(Id);
 
         if (customer != null) {
