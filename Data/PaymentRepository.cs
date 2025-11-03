@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Data;
 
-public class PaymentRepository : IPaymentRepository
+public class PaymentRepository : IPaymentRepository // Need to implement Refund and GetInvoice
 {
     private readonly DbContext _context;
     
