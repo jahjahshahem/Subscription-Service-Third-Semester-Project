@@ -8,7 +8,7 @@ namespace Data.Entities;
 public class Subscription {
     public string Id { get; set; } = string.Empty;
     public SubscriptionStatus Status { get; set; }
-    public DateTime EndsAt { get; set; }
+    public DateTime? EndsAt { get; set; }
 
     public string CustomerId { get; set; } = string.Empty;
     public Customer? Customer { get; set; } = null;
