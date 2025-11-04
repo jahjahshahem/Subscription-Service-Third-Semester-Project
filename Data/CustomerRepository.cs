@@ -23,21 +23,18 @@ public class CustomerRepository : ICustomerRepository
     }
     
     /// <inheritdoc />
-    public Customer? GetCustomer(Guid UserId) {
+    public Customer? GetCustomer(Guid userId) {
         return _context.Customers
             .Include(c => c.Subscription)
             .Include(c => c.Invoices)
-            .FirstOrDefault(c => c.Id == UserId.ToString());
+            .FirstOrDefault(c => c.Id == userId.ToString());
     }
     
-    public Customer? GetCustomer(string Id) {
-        var customer = _context.Customers.Find(Id);
-
-        if (customer != null) {
-            _context.Entry(customer).Collection(c => c.Invoices).Load(); //Loads relevant data for customer to see
-            _context.Entry(customer).Reference(c => c.Subscription).Load();
-        }
-        return customer;
+    public Customer? GetCustomer(string customerId) {
+       return _context.Customers
+           .Include(c => c.Subscription)
+           .Include(c => c.Invoices)
+           .FirstOrDefault(c => c.Id == customerId);
     }
     
     /// <inheritdoc />
@@ -50,7 +47,7 @@ public class CustomerRepository : ICustomerRepository
     public Subscription? GetSubscriptions(Guid userId) { 
         return GetCustomer(userId)?.Subscription;
     }
-    public Subscription? GetSubscriptions(string Id) {
-        return GetCustomer(Id)?.Subscription;
+    public Subscription? GetSubscriptions(string customerId) {
+        return GetCustomer(customerId)?.Subscription;
     }
 }

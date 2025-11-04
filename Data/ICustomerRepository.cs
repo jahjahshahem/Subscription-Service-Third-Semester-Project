@@ -15,7 +15,7 @@ public interface ICustomerRepository
     /// Retrieves a customer by the userId and below by stripeCustomerId.
     /// </summary>
     Customer? GetCustomer(Guid userId);
-    Customer? GetCustomer(string Id);
+    Customer? GetCustomer(string customerId);
     
     /// <summary>
     /// Deletes a customer from the database
@@ -26,6 +26,6 @@ public interface ICustomerRepository
     /// Gets the subscription of a customer by userId and below by stripeCustomerId.
     /// </summary>
     Subscription? GetSubscriptions(Guid userId);
-    Subscription? GetSubscriptions(string Id);
+    Subscription? GetSubscriptions(string customerId);
     
 }
