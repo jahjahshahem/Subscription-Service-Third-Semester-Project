@@ -13,5 +13,4 @@ public class Invoice {
 
     public string CustomerId { get; set; } = string.Empty;
     public Customer? Customer { get; set; } = null; // Navigation property.
-    public string? StripeInvoiceId { get; set; }
 }
