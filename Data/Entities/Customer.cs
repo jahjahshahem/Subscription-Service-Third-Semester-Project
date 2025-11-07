@@ -1,4 +1,4 @@
-﻿namespace Data.Entities; 
+﻿namespace Data.Entities;
 
 /// <summary>
 /// Represents a customer with an associated subscription and currency preference.
