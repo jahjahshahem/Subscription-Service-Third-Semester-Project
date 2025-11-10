@@ -1,4 +1,4 @@
-namespace Domain.IntegrationTests; 
+namespace Domain.IntegrationTests;
 
 public class UnitTest1 {
     [Fact]

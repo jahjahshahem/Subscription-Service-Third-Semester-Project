@@ -1,4 +1,4 @@
-﻿namespace Data.Entities; 
+﻿namespace Data.Entities;
 
 /// <summary>
 /// Represents an artist with a unique identifier and associated currency.

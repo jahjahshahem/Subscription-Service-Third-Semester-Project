@@ -1,49 +1,40 @@
-using System.Diagnostics;
+using Domain.Services;
 using Microsoft.AspNetCore.Mvc;
 using Stripe;
-using System.IO;
-using System.Threading.Tasks;
-using Domain.Services;
 
 namespace API.Controllers;
 
 [ApiController]
 [Route("api/v1/webhook")]
-public class WebhookController : ControllerBase
-{
-    private readonly string _webhookSecret; 
+public class WebhookController : ControllerBase {
+    private readonly string _webhookSecret;
     private readonly ISubscriptionService _subscriptionService;
 
     public WebhookController(ISubscriptionService subscriptionService) {
         _subscriptionService = subscriptionService;
         _webhookSecret = Environment.GetEnvironmentVariable("STRIPE_WEBHOOK_SECRET") ?? "";
     }
-    
-    
+
+
     [HttpPost]
-    public async Task<IActionResult> WebhookReceive()
-    {
+    public async Task<IActionResult> WebhookReceive() {
         string json;
         using (var reader = new StreamReader(Request.Body)) {
             json = await reader.ReadToEndAsync();
         }
         Event stripeEvent;
-        
-        try
-        {
+
+        try {
             stripeEvent = EventUtility.ConstructEvent(
                 json,
                 Request.Headers["Stripe-Signature"],
                 _webhookSecret
             );
-        }
-        catch
-        {
+        } catch {
             return BadRequest();
         }
-        
-        switch (stripeEvent.Type)
-        {
+
+        switch (stripeEvent.Type) {
             case "checkout.session.completed":
                 throw new NotImplementedException();
                 break;

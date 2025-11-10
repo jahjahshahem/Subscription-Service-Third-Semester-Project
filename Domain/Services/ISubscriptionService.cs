@@ -1,8 +1,5 @@
-using Data.Entities;
-
 namespace Domain.Services;
 
-public interface ISubscriptionService
-{
-    
+public interface ISubscriptionService {
+
 }

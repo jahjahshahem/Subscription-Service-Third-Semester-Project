@@ -1,6 +1,5 @@
 namespace API.DTOs;
 
-public class GetBillingSessionRequest
-{
+public class GetBillingSessionRequest {
     public Guid userId { get; set; }
 }

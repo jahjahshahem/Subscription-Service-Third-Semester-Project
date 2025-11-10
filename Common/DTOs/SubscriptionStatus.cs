@@ -1,4 +1,4 @@
-﻿namespace Common.DTOs; 
+﻿namespace Common.DTOs;
 
 /// <summary>
 /// Represents the various states a subscription can be in.
