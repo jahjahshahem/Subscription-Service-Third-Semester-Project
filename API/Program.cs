@@ -1,8 +1,13 @@
+using API.Middleware;
 using Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 // Add services to the container.
 builder.Services.AddDbContext<SubscriptionContext>(options =>
@@ -26,10 +31,14 @@ if (app.Environment.IsDevelopment()) {
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+// Register global exception handler.
+app.UseExceptionHandler();
 
+// Add HTTPS redirection and authorization middleware.
+app.UseHttpsRedirection();
 app.UseAuthorization();
 
+// Map controller routes.
 app.MapControllers();
 
 app.Run();
