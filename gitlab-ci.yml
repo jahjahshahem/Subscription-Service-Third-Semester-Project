@@ -7,7 +7,7 @@ spec:
     dockerfile-path:
       description: 'Dockerfile path.'
       type: string
-      default: './API/'
+      default: 'API/Dockerfile'
 ---
 
 variables:
