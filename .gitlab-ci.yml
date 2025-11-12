@@ -7,27 +7,23 @@ spec:
     dockerfile-path:
       description: 'Dockerfile path.'
       type: string
-      default: 'API/Dockerfile'
+      default: './API/'
 ---
 
 variables:
   DOTNET_VERSION: $[[ inputs.dotnet-version ]]
   DOCKERFILE_PATH: $[[ inputs.dockerfile-path ]]
 
-# Include dotnet and version module.
+# Include dotnet module. 
 include:
   - project: '3rd-semester-project/Continuous-Integration-team/pipelines'
     ref: main
     file: 'modules/dotnet.yml'
-  - project: '3rd-semester-project/Continuous-Integration-team/pipelines'
-    ref: main
-    file: 'modules/version.yml'
 
 stages:
   - build
   - test
-  - version
-  - publish
+  - deploy
 
 build:
   extends: .build-job
@@ -35,8 +31,5 @@ build:
 test:
   extends: .test-job
 
-semver:
-  extends: .get-semver-job
-
-publish:
-  extends: .publish-job
+deploy:
+  extends: .deploy-job
