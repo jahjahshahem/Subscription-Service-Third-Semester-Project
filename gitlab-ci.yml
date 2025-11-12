@@ -1,0 +1,32 @@
+variables:
+  DOTNET_VERSION: "8.0"
+  DOCKERFILE_PATH: "."
+
+# Include dotnet and version module.
+include:
+  - project: '3rd-semester-project/Continuous-Integration-team/pipelines'
+    ref: main
+    file: 'modules/dotnet.yml'
+  - project: '3rd-semester-project/Continuous-Integration-team/pipelines'
+    ref: main
+    file: 'modules/version.yml'
+
+stages:
+  - build
+  - test
+  - version
+  - publish
+
+build:
+  extends: .build-job
+
+test:
+  extends: .test-job
+
+semver:
+  extends: .get-semver-job
+  stage: version
+
+publish:
+  extends: .publish-job
+  stage: publish
