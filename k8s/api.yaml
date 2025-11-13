@@ -20,6 +20,8 @@ spec:
         env:
         - name: ConnectionStrings__DefaultConnection
           value: "Host=postgres;Port=5432;Database=postgres;Username=username;Password=password"
+      imagePullSecrets:
+       - name: subscription-secret
 ---
 apiVersion: v1
 kind: Service
