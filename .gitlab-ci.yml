@@ -4,14 +4,19 @@ spec:
       description: '.NET SDK version tag.'
       type: string
       default: '8.0'
+    docker-context-path:
+      description: 'Docker context path.'
+      type: string
+      default: '.'
     dockerfile-path:
       description: 'Dockerfile path.'
       type: string
-      default: 'API/'
+      default: 'API/Dockerfile'
 ---
 
 variables:
   DOTNET_VERSION: $[[ inputs.dotnet-version ]]
+  DOCKER_CONTEXT_PATH: $[[ inputs.docker-context-path ]]
   DOCKERFILE_PATH: $[[ inputs.dockerfile-path ]]
 
 # Include dotnet module. 
