@@ -4,24 +4,19 @@ namespace Data.Repositories.Interfaces;
 
 public interface IPaymentService {
     /// <summary>
-    /// Creates a checkout session for the specified customer
+    /// Creates a checkout session for the specified user
     /// </summary>
-    string GetCheckoutSession(string stripeCustomerId, CreateCheckoutSessionRequest request);
+    string GetCheckoutSession(Guid userId, CreateCheckoutSessionRequest request);
     
     /// <summary>
     /// Creates a billing portal session for customer management
     /// </summary>
-    string GetBillingPortal(string stripeCustomerId, string returnUrl);
+    string GetBillingPortal(Guid userId, string returnUrl);
     
     /// <summary>
-    /// Retrieves invoices within the specified time interval
+    /// Processes a return for the specified invoice
     /// </summary>
-    IEnumerable<Invoice> GetInvoices(TimeSpan interval);
-    
-    /// <summary>
-    /// Processes a refund for the specified invoice
-    /// </summary>
-    void RefundInvoice(string invoiceId);
+    void ReturnInvoice(string invoiceId);
     
     /// <summary>
     /// Retrieves a subscription by its identifier
