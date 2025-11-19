@@ -292,3 +292,9 @@ __pycache__/
 Tools/*
 TestResults/*
 CoverageReport.lnk
+
+# Environmental variables
+.env
+
+# Kubernetes Config
+k8s/config
