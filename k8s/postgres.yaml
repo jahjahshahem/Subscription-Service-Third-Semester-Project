@@ -34,8 +34,9 @@ spec:
               name: postgres-secrets
               key: POSTGRES_DB
         volumeMounts:
-        - name: pgdata
-          mountPath: /var/lib/postgresql/data
+        - mountPath: /var/lib/postgresql/data
+          name: pgdata
+          subPath: pgdata
       volumes:
       - name: pgdata
         persistentVolumeClaim:
