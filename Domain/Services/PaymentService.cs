@@ -1,31 +1,56 @@
 using Data;
 using Data.Entities;
 using Data.Repositories.Interfaces;
+using Microsoft.Extensions.Configuration;
 using Stripe;
+using Customer = Data.Entities.Customer;
 using Subscription = Data.Entities.Subscription;
 
 namespace Domain.Services;
 
 public class PaymentService : IPaymentService {
     private readonly IPaymentRepository _paymentRepository;
-    private readonly ICustomerRepository _customerRepository; 
+    private readonly ICustomerRepository _customerRepository;
+    private readonly IConfiguration _configuration;
     
     public PaymentService(
         IPaymentRepository paymentRepository,
-        ICustomerRepository customerRepository) {
+        ICustomerRepository customerRepository,
+        IConfiguration configuration) {
+        
         _paymentRepository = paymentRepository;
         _customerRepository = customerRepository;
+        _configuration = configuration;
     }
 
     /// <inheritdoc />
-    public string GetCheckoutSession(Guid userId, CreateCheckoutSessionRequest request) {
+    public string GetCheckoutSession(Guid userId, CreateCheckoutSessionRequest request)
+    {
         if (userId == Guid.Empty)
             throw new ArgumentException("User ID cannot be empty", nameof(userId));
-        
+
         if (request == null)
             throw new ArgumentNullException(nameof(request));
         
-        throw new NotImplementedException("Stripe checkout session integration not implemented.");
+        var priceID = _configuration["Stripe:PriceID"];
+
+        var options = new Stripe.Checkout.SessionCreateOptions
+        {
+            SuccessUrl = request.SuccessUrl,
+            LineItems = new List<Stripe.Checkout.SessionLineItemOptions>
+            {
+                new Stripe.Checkout.SessionLineItemOptions
+                {
+                    Price = priceID,
+                    Quantity = 1,
+                },
+            },
+            Mode = "payment",
+        };
+        var service = new Stripe.Checkout.SessionService();
+        Stripe.Checkout.Session session = service.Create(options);
+
+        return session.Url;
     }
 
     /// <inheritdoc />
@@ -35,8 +60,22 @@ public class PaymentService : IPaymentService {
         
         if (string.IsNullOrWhiteSpace(returnUrl))
             throw new ArgumentException("Return URL cannot be null or empty", nameof(returnUrl));
+
+
+        Customer customer = _customerRepository.GetCustomer(userId);
+        if (customer == null)
+            throw new KeyNotFoundException($"Customer for user ID '{userId}' not found");
+
         
-        throw new NotImplementedException("Stripe billing portal integration not implemented.");
+        var options = new Stripe.BillingPortal.SessionCreateOptions
+        {
+            Customer = customer.Id,
+            ReturnUrl = returnUrl,
+        };
+        var service = new Stripe.BillingPortal.SessionService();
+        Stripe.BillingPortal.Session session = service.Create(options);
+
+        return session.Url;
     }
 
     /// <inheritdoc />
