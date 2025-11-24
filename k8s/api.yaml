@@ -14,12 +14,48 @@ spec:
     spec:
       containers:
       - name: api
-        image: registry.gitlab.sdu.dk/3rd-semester-project/subscription-team/subscription  # Change to the actual image
+        image: registry.gitlab.sdu.dk/3rd-semester-project/subscription-team/subscription
         ports:
         - containerPort: 8080
         env:
-        - name: ConnectionStrings__DefaultConnection
-          value: "Host=postgres;Port=5432;Database=postgres;Username=username;Password=password"
+        # PostgreSQL configuration via secrets
+        - name: Postgres__Host
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secrets
+              key: Postgres__Host
+
+        - name: Postgres__Port
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secrets
+              key: Postgres__Port
+
+        - name: Postgres__Database
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secrets
+              key: Postgres__Database
+
+        - name: Postgres__User
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secrets
+              key: Postgres__User
+
+        - name: Postgres__Password
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secrets
+              key: Postgres__Password
+              
+        # Stripe API key
+        - name: Stripe__ApiKey
+          valueFrom:
+            secretKeyRef:
+              name: api-secrets
+              key: Stripe__ApiKey
+          
       imagePullSecrets:
        - name: subscription-secret
 ---
