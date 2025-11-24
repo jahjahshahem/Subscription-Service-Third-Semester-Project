@@ -1,7 +1,7 @@
 using Data.Entities;
 using Data.Repositories.Interfaces;
 
-namespace Data.Service;
+namespace Data.Services;
 
 public class PaymentService : IPaymentService
 {
