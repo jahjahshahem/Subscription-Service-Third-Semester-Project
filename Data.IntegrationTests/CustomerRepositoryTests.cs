@@ -1,5 +1,6 @@
 using Common.DTOs;
 using Data.Entities;
+using Data.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace Data.IntegrationTests;
@@ -187,6 +188,40 @@ public class CustomerRepositoryTests
         using (var context = new SubscriptionContext(options)) {
             var repository = new CustomerRepository(context);
             var result = repository.GetSubscriptions(userId);
+
+            Assert.Null(result);
+        }
+    }
+    
+    [Fact]
+    public void GetCustomer_returns_null_when_userId_not_found() {
+        // Arrange
+        var options = new DbContextOptionsBuilder<SubscriptionContext>()
+            .UseInMemoryDatabase(databaseName: "CustomerRepoTest_GetByUserIdNotFound")
+            .Options;
+
+        // Act & Assert
+        using (var context = new SubscriptionContext(options)) {
+            context.Database.EnsureCreated();
+            var repository = new CustomerRepository(context);
+            var result = repository.GetCustomer(Guid.NewGuid());
+
+            Assert.Null(result);
+        }
+    }
+
+    [Fact]
+    public void GetCustomer_returns_null_when_customerId_not_found() {
+        // Arrange
+        var options = new DbContextOptionsBuilder<SubscriptionContext>()
+            .UseInMemoryDatabase(databaseName: "CustomerRepoTest_GetByCustomerIdNotFound")
+            .Options;
+
+        // Act & Assert
+        using (var context = new SubscriptionContext(options)) {
+            context.Database.EnsureCreated();
+            var repository = new CustomerRepository(context);
+            var result = repository.GetCustomer("non_existent_id");
 
             Assert.Null(result);
         }

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Data.Entities;
 
-namespace Data;
+namespace Data.Interfaces;
 
 public interface ICustomerRepository
 {
