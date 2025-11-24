@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
 using Data.Entities;
+using Data.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace Data;
+namespace Data.Repositories;
 
 public class CustomerRepository : ICustomerRepository 
 {
