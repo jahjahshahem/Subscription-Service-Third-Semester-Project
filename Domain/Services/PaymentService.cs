@@ -1,5 +1,6 @@
 using Data;
 using Data.Entities;
+using Data.Interfaces;
 using Data.Repositories.Interfaces;
 using Microsoft.Extensions.Configuration;
 using Stripe;
