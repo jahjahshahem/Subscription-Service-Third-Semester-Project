@@ -33,7 +33,7 @@ public class PaymentServiceTests
             () => service.GetCheckoutSession(Guid.NewGuid(), null)
         );
     }
-
+    
     [Fact]
     public void GetBillingPortal_throws_when_userId_empty()
     {

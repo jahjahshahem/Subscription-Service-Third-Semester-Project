@@ -5,6 +5,7 @@ namespace Domain.UnitTests;
 
 public class PaymentServiceUnitTests
 {
+    
     [Fact]
     public void GetCheckoutSession_WithEmptyUserId_ThrowsException()
     {

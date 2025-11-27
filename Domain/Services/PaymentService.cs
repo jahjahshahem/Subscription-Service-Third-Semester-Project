@@ -9,6 +9,7 @@ using Subscription = Data.Entities.Subscription;
 
 namespace Domain.Services;
 
+
 public class PaymentService : IPaymentService {
     private readonly IPaymentRepository _paymentRepository;
     private readonly ICustomerRepository _customerRepository;
